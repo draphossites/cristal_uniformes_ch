@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cristal Uniformes | Uniformes e personalização premium</title>
+  <meta name="description" content="Cristal Uniformes: camisetas, uniformes, bordados e mockups personalizados para sua empresa, ministério, coral ou evento.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" href="assets/logo-cristal.png">
+  <style>
+    :root{
+      --bg:#0f0f10;
+      --bg-soft:#171719;
+      --card:#1c1c1f;
+      --card-2:#242428;
+      --line:#2f2f36;
+      --gold:#d4af5c;
+      --gold-2:#f1d28b;
+      --text:#f5f2eb;
+      --muted:#c6c0b3;
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+      --radius:22px;
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(180deg,#0d0d0e 0%,#121214 100%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(var(--max),calc(100% - 32px));margin:0 auto}
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,92,.18)}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:14px;min-width:0}
+    .brand img{width:66px;height:66px;object-fit:contain;filter:drop-shadow(0 4px 15px rgba(0,0,0,.25))}
+    .brand strong{display:block;font-size:1.1rem;letter-spacing:.3px}
+    .brand small{display:block;color:var(--muted)}
+    .nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+    .nav a{color:#f1ecdf;font-weight:600;font-size:.95rem;opacity:.92}
+    .nav a:hover{color:var(--gold-2)}
+    .btn,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:999px;border:1px solid transparent;font-weight:700;cursor:pointer;transition:.25s ease;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#17120a;box-shadow:0 12px 30px rgba(212,175,92,.18)}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-outline{background:transparent;color:var(--text);border-color:rgba(212,175,92,.35);box-shadow:none}
+    .btn-outline:hover{background:rgba(212,175,92,.08)}
+
+    .hero{padding:72px 0 42px;background:
+      radial-gradient(circle at 80% 20%, rgba(212,175,92,.18), transparent 28%),
+      radial-gradient(circle at 20% 0%, rgba(212,175,92,.09), transparent 26%),
+      linear-gradient(180deg,#101012 0%,#141417 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
+    .eyebrow{display:inline-block;padding:8px 14px;border:1px solid rgba(212,175,92,.28);border-radius:999px;color:var(--gold-2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;background:rgba(212,175,92,.06)}
+    h1{font-size:clamp(2.5rem,5vw,4.8rem);line-height:1.02;margin:18px 0 16px}
+    h1 .accent, h2 .accent{color:var(--gold)}
+    .hero p{max-width:640px;color:var(--muted);font-size:1.05rem;line-height:1.7}
+    .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+    .hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+    .point{padding:16px;border:1px solid rgba(212,175,92,.16);border-radius:18px;background:rgba(255,255,255,.02)}
+    .point strong{display:block;font-size:1.12rem;color:var(--gold-2)}
+    .point span{display:block;color:var(--muted);font-size:.92rem;margin-top:4px}
+    .hero-card{background:linear-gradient(180deg,#17171a,#131315);border:1px solid rgba(212,175,92,.18);border-radius:28px;padding:22px;box-shadow:var(--shadow)}
+    .hero-card-visual{aspect-ratio:1/1;background:radial-gradient(circle at 50% 0%, rgba(212,175,92,.13), transparent 35%), linear-gradient(180deg,#121214 0%,#1f1f23 100%);border-radius:22px;display:grid;place-items:center;overflow:hidden;position:relative}
+    .hero-card-visual::after{content:'';position:absolute;inset:auto 12% 8% 12%;height:28px;background:radial-gradient(circle, rgba(0,0,0,.6) 0, rgba(0,0,0,0) 70%)}
+    .hero-card-visual img{width:min(75%,340px);animation:float 4s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .hero-note{display:flex;justify-content:space-between;gap:16px;margin-top:18px;color:var(--muted);font-size:.94rem}
+
+    section{padding:72px 0}
+    .section-head{max-width:760px;margin:0 auto 30px;text-align:center}
+    .section-head h2{font-size:clamp(2rem,4vw,3.2rem);margin:14px 0 10px;line-height:1.08}
+    .section-head p{color:var(--muted);line-height:1.7}
+
+    .catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .catalog-card{background:linear-gradient(180deg,#1a1a1d,#151518);border:1px solid rgba(212,175,92,.14);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+    .catalog-card .icon{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;background:rgba(212,175,92,.08);margin-bottom:14px;color:var(--gold);font-size:1.8rem;border:1px solid rgba(212,175,92,.16)}
+    .catalog-card h3{margin:0 0 6px;font-size:1.08rem}
+    .catalog-card strong{color:var(--gold-2)}
+    .catalog-card p{color:var(--muted);font-size:.96rem;line-height:1.6}
+
+    .gallery-wrap{position:relative}
+    .gallery-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px, 32%);gap:18px;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+    .gallery-track::-webkit-scrollbar{display:none}
+    .gallery-card{scroll-snap-align:start;background:#17171a;border:1px solid rgba(212,175,92,.14);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+    .gallery-card img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#111}
+    .gallery-meta{padding:16px 18px 18px}
+    .gallery-meta h3{margin:0 0 4px;font-size:1.05rem}
+    .gallery-meta p{margin:0;color:var(--muted);font-size:.95rem}
+    .gallery-controls{display:flex;justify-content:center;gap:12px;margin-top:18px}
+    .arrow{width:48px;height:48px;border-radius:50%;border:1px solid rgba(212,175,92,.25);background:#18181b;color:var(--gold-2);cursor:pointer}
+
+    .mockup-layout{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
+    .mockup-controls,.mockup-card{background:linear-gradient(180deg,#18181b,#141417);border:1px solid rgba(212,175,92,.14);border-radius:24px;box-shadow:var(--shadow)}
+    .mockup-controls{padding:24px;display:grid;gap:14px;position:sticky;top:102px}
+    .mockup-controls label{display:grid;gap:8px;font-weight:700;font-size:.95rem}
+    .mockup-controls input[type="text"],.mockup-controls input[type="file"],.mockup-controls textarea,.mockup-controls select{background:#0f1012;border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:14px}
+    .controls-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .hint{font-size:.86rem;color:var(--muted);line-height:1.6}
+    .viewer-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .mockup-card{padding:20px}
+    .mockup-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+    .mockup-toolbar h3{margin:0;font-size:1.1rem}
+    .tool-buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .mini-btn{padding:10px 14px;border-radius:999px;border:1px solid rgba(212,175,92,.22);background:#111214;color:var(--gold-2);cursor:pointer}
+    .scene{height:370px;border-radius:22px;background:
+      radial-gradient(circle at 50% 16%, rgba(212,175,92,.12), transparent 30%),
+      linear-gradient(180deg,#111216 0%,#191a1f 100%);
+      position:relative;overflow:hidden;perspective:1100px}
+    .scene::after{content:'';position:absolute;left:50%;bottom:24px;width:200px;height:28px;transform:translateX(-50%);background:radial-gradient(circle, rgba(0,0,0,.55) 0, rgba(0,0,0,0) 70%)}
+    .mockup-object{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateY(var(--ry,0deg)) rotateX(-2deg);transition:transform .14s linear}
+    .tshirt{width:210px;height:260px}
+    .tshirt-shape{position:relative;width:100%;height:100%;background:var(--shirtColor,#22252c);clip-path:path('M66 26 C88 38,122 38,144 26 L180 44 L208 92 L176 114 L164 96 L160 242 C124 252,86 252,50 242 L46 96 L34 114 L2 92 L30 44 Z');border-radius:26px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+    .tshirt-shape::before{content:'';position:absolute;left:50%;top:18px;transform:translateX(-50%);width:58px;height:28px;border-radius:0 0 34px 34px;background:#0f1012;opacity:.65}
+    .print-area{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:96px;height:112px;border-radius:12px;background:rgba(255,255,255,.03);display:grid;place-items:center;padding:8px;overflow:hidden;text-align:center}
+    .print-area img,.mug-print img{max-width:100%;max-height:100%;object-fit:contain}
+    .print-area .text-art,.mug-print .text-art{font-weight:800;line-height:1.05;font-size:1rem;color:var(--gold-2);text-shadow:0 2px 8px rgba(0,0,0,.3)}
+    .mug{width:220px;height:220px}
+    .mug-body{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:150px;height:124px;border-radius:18px 18px 36px 36px;background:var(--mugColor,#f2f2f2);box-shadow:inset -18px 0 18px rgba(0,0,0,.12), inset 12px 0 12px rgba(255,255,255,.38)}
+    .mug-body::before{content:'';position:absolute;right:-28px;top:22px;width:42px;height:62px;border:10px solid var(--mugColor,#f2f2f2);border-left-width:12px;border-radius:0 24px 24px 0;box-shadow:inset -10px 0 8px rgba(0,0,0,.08)}
+    .mug-body::after{content:'';position:absolute;inset:auto 0 -10px 0;margin:auto;width:92%;height:12px;background:rgba(0,0,0,.16);border-radius:50%}
+    .mug-print{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:76px;border-radius:10px;background:rgba(0,0,0,.03);display:grid;place-items:center;padding:8px;overflow:hidden;text-align:center}
+
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .feature{background:linear-gradient(180deg,#17171a,#121214);border:1px solid rgba(212,175,92,.14);border-radius:22px;padding:24px;text-align:center;box-shadow:var(--shadow)}
+    .feature .badge{width:60px;height:60px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:rgba(212,175,92,.08);color:var(--gold);font-size:1.4rem;border:1px solid rgba(212,175,92,.16)}
+    .feature h3{margin:0 0 10px}.feature p{margin:0;color:var(--muted);line-height:1.7}
+
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{background:linear-gradient(180deg,#17171a,#121214);border:1px solid rgba(212,175,92,.14);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+    .step strong{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(212,175,92,.1);color:var(--gold-2);font-size:1.1rem;margin-bottom:14px}
+    .step h3{margin:0 0 10px}.step p{margin:0;color:var(--muted);line-height:1.7}
+
+    .quote-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
+    .contact-card,.form-card{background:linear-gradient(180deg,#17171a,#121214);border:1px solid rgba(212,175,92,.14);border-radius:24px;box-shadow:var(--shadow)}
+    .contact-card{padding:26px}
+    .contact-card ul{padding-left:18px;color:var(--muted);line-height:1.8}
+    .form-card{padding:24px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-card label{display:grid;gap:8px;font-weight:700}
+    .form-card input,.form-card select,.form-card textarea{background:#0f1012;border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:14px}
+    .form-card textarea{min-height:110px;resize:vertical}
+    .status{font-size:.92rem;color:var(--muted)}
+
+    .faq{display:grid;gap:12px}
+    details{background:linear-gradient(180deg,#17171a,#121214);border:1px solid rgba(212,175,92,.14);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+    summary{cursor:pointer;font-weight:700}.faq p{color:var(--muted);line-height:1.7}
+
+    footer{padding:40px 0 70px;border-top:1px solid rgba(212,175,92,.12)}
+    .footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+    .footer-brand{display:flex;align-items:center;gap:14px}
+    .footer-brand img{width:64px;height:64px;object-fit:contain}
+    .footer-brand p,.footer-links{margin:0;color:var(--muted);line-height:1.7}
+    .floating{position:fixed;right:18px;bottom:18px;z-index:70}
+
+    @media (max-width: 1050px){
+      .catalog-grid,.features,.steps{grid-template-columns:repeat(2,1fr)}
+      .hero-grid,.quote-grid,.mockup-layout{grid-template-columns:1fr}
+      .mockup-controls{position:static}
+      .gallery-track{grid-auto-columns:minmax(280px, 60%)}
+    }
+    @media (max-width: 740px){
+      .nav a:not(.btn){display:none}
+      .hero-points,.viewer-grid,.form-grid{grid-template-columns:1fr}
+      .catalog-grid,.features,.steps{grid-template-columns:1fr}
+      .gallery-track{grid-auto-columns:86%}
+      .topbar-inner{align-items:flex-start}
+      .brand img{width:56px;height:56px}
+    }
+  
+.mockup-layout{grid-template-columns:minmax(0,310px) minmax(0,1fr)}.mockup-controls,.mockup-card,.viewer-grid,.controls-row,.mockup-controls label{min-width:0}.mockup-controls input,.mockup-controls select{width:100%;min-width:0;max-width:100%;font-weight:400}.mockup-controls input[type=file]{font-size:12px}.viewer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mockup-controls label{font-size:14px;line-height:1.4}.scene{height:390px;background:radial-gradient(ellipse at 50% 35%,#eee9de,#bdb9b1);touch-action:none}.scene:after{display:none}.scene canvas{display:block;width:100%;height:100%}.scene .loading{position:absolute;inset:0;display:grid;place-items:center;color:#333;padding:20px;text-align:center}.mockup-controls input[type=range]{accent-color:#d4af5c}.mockup-toolbar{min-height:88px;align-content:start}.mockup-controls .hint{margin:0}.mockup-controls .btn{white-space:normal;text-align:center}.mockup-card{min-width:0}.tool-buttons{gap:5px}.mini-btn{padding:8px 10px;font-size:13px}.floating{font-size:13px}@media(max-width:1050px){.mockup-layout{grid-template-columns:1fr}}@media(max-width:740px){.viewer-grid{grid-template-columns:1fr}.scene{height:340px}.controls-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .hero-card-visual{aspect-ratio:1/1; padding:14px;display:flex;align-items:center}.hero-card-visual::after{display:none}.hero-shirts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;align-items:center}.hero-shirts figure{margin:0;overflow:hidden;border-radius:13px;border:1px solid #d4af5c55;background:#141416}.hero-shirts figure:nth-child(2){transform:translateY(-16px)}.hero-shirts img{width:100%;max-width:none;height:auto;aspect-ratio: 2/3;object-fit:cover;animation:none}.hero-shirts figcaption{font-size:clamp(9px,1vw,13px);font-weight:700;color:#f1d28b;padding:10px 3px;text-align:center}.hero-card-visual{aspect-ratio:auto;min-height:300px;padding:32px 14px}@media(max-width:500px){.hero-card-visual{min-height:0;padding:28px 8px}.hero-shirts{gap:6px}}
+ .independent-editors{align-items:start}.product-editor{min-width:0}.editor-controls{display:grid;gap:14px;margin-top:20px}.editor-controls label{display:grid;gap:7px;font-weight:600;font-size:.9rem;min-width:0}.editor-controls input,.editor-controls select{width:100%;min-width:0;max-width:100%;background:#101114;color:#f5f2eb;border:1px solid #38383e;border-radius:10px;padding:10px;accent-color:#d4af5c}.editor-controls .controls-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.product-editor .scene{height:420px;touch-action:pan-y}.editor-controls input[type=range]{padding:0}.product-editor .scene canvas{display:block;max-width:100%}@media(max-width:740px){.product-editor .scene{height:330px}} </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio">
+        <img src="assets/logo-cristal.png" alt="Logo Cristal Uniformes sem fundo branco">
+        <div>
+          <strong>Cristal Uniformes</strong>
+          <small>Fabricação própria • Uniformes personalizados</small>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="#catalogo">Modelos</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#mockups">Mockups</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#processo">Como funciona</a>
+        <a class="btn" href="#orcamento">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Cristal DC • Excelência e conforto</span>
+          <h1>Uniformes com a <span class="accent">identidade</span> da sua marca.</h1>
+          <p>Padronize sua equipe com presença, qualidade e acabamento profissional. Camisetas, uniformes, canecas personalizadas e peças sob medida para empresas, eventos, ministérios e projetos especiais.</p>
+          <div class="cta-row">
+            <a class="btn" href="#portfolio">Ver trabalhos reais</a>
+            <a class="btn-outline" href="#mockups">Testar mockups</a>
+          </div>
+          <div class="hero-points">
+            <div class="point"><strong>Fabricação própria</strong><span>Mais controle de qualidade e acabamento.</span></div>
+            <div class="point"><strong>Arte personalizada</strong><span>Produção alinhada com seu objetivo e estilo.</span></div>
+            <div class="point"><strong>Atendimento direto</strong><span>Converse com a equipe e tire dúvidas rapidamente.</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-visual">
+            <div class="hero-shirts"><figure><img src="assets/galeria-2.jpg" alt="Camiseta azul personalizada"><figcaption>Personalizadas</figcaption></figure><figure><img src="assets/galeria-4.jpg" alt="Camiseta creme com estampa nas costas"><figcaption>Empresariais</figcaption></figure><figure><img src="assets/galeria-5.jpg" alt="Camisetas verdes de equipe"><figcaption>Equipes e eventos</figcaption></figure></div>
+          </div>
+          <div class="hero-note">
+            <span>@cristal_uniformes_ch</span>
+            <span>WhatsApp comercial disponível</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Catálogo principal</span>
+          <h2>Personalização <span class="accent">do seu jeito</span></h2>
+          <p>Escolha o tipo de personalização e envie sua ideia. Produzimos peças para equipes, igrejas, eventos, ações promocionais e projetos sob demanda.</p>
+        </div>
+        <div class="catalog-grid">
+          <article class="catalog-card"><div class="icon">👕</div><h3>Camiseta personalizada</h3><strong>Peito, costas ou frente completa</strong><p>Diversas cores, tamanhos do P ao G3 e composição sob consulta.</p></article>
+          <article class="catalog-card"><div class="icon">🧥</div><h3>Jaquetas e bordados</h3><strong>Aplicação com visual premium</strong><p>Ideal para uniformes, identidades de equipe e projetos com maior durabilidade.</p></article>
+          <article class="catalog-card"><div class="icon">☕</div><h3>Canecas personalizadas</h3><strong>Brindes e presentes exclusivos</strong><p>Monte sua arte para ações corporativas, datas especiais e lembranças.</p></article>
+          <article class="catalog-card"><div class="icon">✨</div><h3>Projeto sob medida</h3><strong>Arte + produto + acabamento</strong><p>Se você tem uma ideia específica, a Cristal ajuda a transformar em produto final.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Trabalhos reais</span>
+          <h2>Carrossel com peças da <span class="accent">Cristal</span></h2>
+          <p>Conheça alguns trabalhos realizados pela Cristal Uniformes.</p>
+        </div>
+        <div class="gallery-wrap">
+          <div class="gallery-track" id="galleryTrack">
+            <article class="gallery-card"><img src="assets/galeria-1.jpg" alt="Camisetas personalizadas Jesus"><div class="gallery-meta"><h3>Camiseta Gospel</h3><p>Estampa personalizada em camiseta marrom.</p></div></article>
+            <article class="gallery-card"><img src="assets/galeria-2.jpg" alt="Camiseta Coral Filhas do Rei"><div class="gallery-meta"><h3>Coral Filhas do Rei</h3><p>Peça azul com estampa frontal em destaque.</p></div></article>
+            <article class="gallery-card"><img src="assets/galeria-3.jpg" alt="Jaqueta Agroindústria Ovos Coloniais"><div class="gallery-meta"><h3>Jaqueta bordada</h3><p>Bordado premium em jaqueta acolchoada.</p></div></article>
+            <article class="gallery-card"><img src="assets/galeria-4.jpg" alt="Camiseta Ovos Coloniais"><div class="gallery-meta"><h3>Camiseta personalizada</h3><p>Arte grande nas costas com visual marcante.</p></div></article>
+            <article class="gallery-card"><img src="assets/galeria-5.jpg" alt="Linha Agosto Verde"><div class="gallery-meta"><h3>Linha Agosto Verde</h3><p>Conjunto com identidade temática personalizada.</p></div></article>
+            <article class="gallery-card"><img src="assets/galeria-6.jpg" alt="Jaqueta Escola Bíblica pequeno Galileu"><div class="gallery-meta"><h3>Jaqueta infantil</h3><p>Aplicação bordada com personagem e tipografia.</p></div></article>
+            <article class="gallery-card"><img src="assets/galeria-7.jpg" alt="Jaqueta CDR Sul"><div class="gallery-meta"><h3>Jaqueta CDR Sul</h3><p>Bordado colorido com grande contraste.</p></div></article>
+          </div>
+          <div class="gallery-controls">
+            <button class="arrow" id="galleryPrev" aria-label="Imagem anterior">←</button>
+            <button class="arrow" id="galleryNext" aria-label="Próxima imagem">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mockups">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Estúdio interativo</span>
+          <h2>Área de <span class="accent">mockups</span> para camiseta e caneca</h2>
+          <p>Envie uma arte diferente para cada produto e visualize a personalização. Arraste para girar em 360°, use a roda do mouse para aproximar e ajuste o tamanho e a posição da estampa.</p>
+        </div>
+<div class="viewer-grid independent-editors"><article class="mockup-card product-editor"><div class="mockup-toolbar"><h3>Camiseta personalizada</h3><div class="tool-buttons"><button class="mini-btn" data-target="shirt" data-spin="-25">↺</button><button class="mini-btn" data-target="shirt" data-spin="25">↻</button><button class="mini-btn" data-target="shirt" data-auto>Auto</button></div></div><p class="hint">Estampa centralizada na frente, com opção de costas.</p><div class="scene" data-scene="shirt"><div class="loading">Carregando visualizador 3D…</div></div><div class="editor-controls"><label>Enviar arte da camiseta<input type="file" id="shirtUpload" accept="image/png,image/jpeg,image/webp"></label><div class="controls-row"><label>Cor<select id="shirtColor"><option value="#f5f5f5">Branca</option><option value="#232323">Preta</option><option value="#0c4bb3">Azul</option><option value="#0e8a58">Verde</option></select></label><label>Nome do projeto<input id="shirtTitle" placeholder="Opcional"></label></div><label>Tamanho da estampa<input type="range" id="shirtScale" min="25" max="180" value="100"></label><label>Posição horizontal<input type="range" id="shirtX" min="-45" max="45" value="0"></label><label>Posição vertical<input type="range" id="shirtY" min="-45" max="45" value="0"></label><label>Aplicação<select id="artSide"><option value="front">Frente</option><option value="back">Costas</option><option value="both">Frente e costas</option></select></label><button type="button" class="btn-outline" id="shirtClear">Remover arte</button><button type="button" class="btn" id="shirtQuote">Solicitar orçamento</button><span class="hint" id="shirtStatus" aria-live="polite"></span></div></article><article class="mockup-card product-editor"><div class="mockup-toolbar"><h3>Caneca personalizada</h3><div class="tool-buttons"><button class="mini-btn" data-target="mug" data-spin="-25">↺</button><button class="mini-btn" data-target="mug" data-spin="25">↻</button><button class="mini-btn" data-target="mug" data-auto>Auto</button></div></div><p class="hint">Arte panorâmica de ponta a ponta, ao redor da caneca.</p><div class="scene" data-scene="mug"><div class="loading">Carregando visualizador 3D…</div></div><div class="editor-controls"><label>Enviar arte da caneca<input type="file" id="mugUpload" accept="image/png,image/jpeg,image/webp"></label><div class="controls-row"><label>Cor<select id="mugColor"><option value="#f5f5f5">Branca</option><option value="#232323">Preta</option><option value="#0c4bb3">Azul</option><option value="#0e8a58">Verde</option></select></label><label>Nome do projeto<input id="mugTitle" placeholder="Opcional"></label></div><label>Tamanho da estampa<input type="range" id="mugScale" min="25" max="180" value="100"></label><label>Posição horizontal<input type="range" id="mugX" min="-45" max="45" value="0"></label><label>Posição vertical<input type="range" id="mugY" min="-45" max="45" value="0"></label><label>Encaixe da arte<select id="mugFit"><option value="cover">Preencher toda a área</option><option value="contain">Mostrar imagem inteira</option><option value="stretch">Ajustar às dimensões</option></select></label><p class="hint">Recomendação: imagem panorâmica de aproximadamente 21 × 9 cm. Confirme as medidas finais com a Cristal.</p><button type="button" class="btn-outline" id="mugClear">Remover arte</button><button type="button" class="btn" id="mugQuote">Solicitar orçamento</button><span class="hint" id="mugStatus" aria-live="polite"></span></div></article></div>
+      </div>
+    </section>
+
+    <section id="vantagens">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Por que escolher</span>
+          <h2>Vantagens da <span class="accent">Cristal Uniformes</span></h2>
+          <p>Uma apresentação forte começa com uma peça bem pensada. A Cristal une personalização, cuidado visual e atendimento prático.</p>
+        </div>
+        <div class="features">
+          <article class="feature"><div class="badge">✦</div><h3>Acabamento de destaque</h3><p>Visual mais profissional para equipes, empresas, igrejas e eventos.</p></article>
+          <article class="feature"><div class="badge">🖌️</div><h3>Arte personalizada</h3><p>Adapte a peça ao seu logo, tema, campanha ou identidade do projeto.</p></article>
+          <article class="feature"><div class="badge">⚡</div><h3>Atendimento ágil</h3><p>Converse com a equipe para alinhar formato, quantidade e aplicação.</p></article>
+          <article class="feature"><div class="badge">🧵</div><h3>Variedade de aplicações</h3><p>Camisetas, jaquetas, bordados, canecas e peças especiais sob consulta.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Passo a passo</span>
+          <h2>Como funciona o processo de <span class="accent">personalização</span>?</h2>
+          <p>Você envia a ideia, valida o projeto e a Cristal acompanha a produção até a finalização do pedido.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><strong>01</strong><h3>Envio da ideia</h3><p>Fale o produto desejado, quantidade e envie sua referência ou logotipo.</p></article>
+          <article class="step"><strong>02</strong><h3>Alinhamento</h3><p>Defina tamanho da aplicação, cor da peça e demais detalhes com a equipe.</p></article>
+          <article class="step"><strong>03</strong><h3>Produção</h3><p>Após aprovação e confirmação, a fabricação segue conforme o combinado.</p></article>
+          <article class="step"><strong>04</strong><h3>Entrega</h3><p>Combine retirada ou entrega e receba suas peças personalizadas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="orcamento">
+      <div class="container quote-grid">
+        <div class="contact-card">
+          <span class="eyebrow">Solicite seu projeto</span>
+          <h2 style="text-align:left;margin:14px 0 12px">Peça um orçamento sob medida</h2>
+          <p style="color:var(--muted);line-height:1.75">Preencha as informações essenciais para abrir uma conversa no WhatsApp da Cristal. Você pode mencionar o produto, o tipo de personalização e aproveitar a área de mockups como referência visual.</p>
+          <ul>
+            <li>Atendimento por WhatsApp comercial</li>
+            <li>Valores, prazos e pagamento sob consulta</li>
+            <li>Possibilidade de personalização para diferentes segmentos</li>
+          </ul>
+        </div>
+        <form class="form-card" id="budgetForm">
+          <div class="form-grid">
+            <label>Nome / Empresa
+              <input id="nome" required placeholder="Seu nome ou empresa">
+            </label>
+            <label>Produto desejado
+              <select id="produto">
+                <option>Camiseta personalizada</option>
+                <option>Jaqueta / bordado</option>
+                <option>Caneca personalizada</option>
+                <option>Outro projeto</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Quantidade
+              <input id="quantidade" type="number" min="1" value="1" required>
+            </label>
+            <label>Cor principal
+              <input id="cor" placeholder="Ex.: preta, azul, branca">
+            </label>
+          </div>
+          <label>Tamanhos / detalhes
+            <input id="tamanhos" placeholder="Ex.: 3 M, 5 G ou informar dimensões da arte">
+          </label>
+          <label>Observações
+            <textarea id="obs" placeholder="Descreva a arte, uso da peça, frente/costas, bordado, prazo etc."></textarea>
+          </label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" type="submit">Preparar mensagem</button>
+            <button class="btn-outline" type="button" id="copyBtn" hidden>Copiar mensagem</button>
+          </div>
+          <div class="status" id="status">O site abrirá o WhatsApp da Cristal e deixará a mensagem pronta para copiar.</div>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Dúvidas frequentes</span>
+          <h2>Perguntas que o cliente pode fazer</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Posso enviar meu logo ou arte própria?</summary><p>Sim. A área de mockups serve como prévia e o envio do arquivo final pode ser feito no WhatsApp. A caneca agora usa aplicação ampla, cobrindo quase toda a área útil.</p></details>
+          <details><summary>Quais produtos posso personalizar?</summary><p>O site destaca camiseta, jaqueta/bordado e caneca, mas a Cristal pode avaliar outros projetos sob consulta.</p></details>
+          <details><summary>Os valores já estão no site?</summary><p>Os preços, as condições de pagamento e os prazos são informados no orçamento.</p></details>
+          <details><summary>O mockup substitui a arte final?</summary><p>Não. O mockup é uma simulação visual para apresentação. A aplicação real pode sofrer ajustes antes da produção.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-cristal.png" alt="Cristal Uniformes">
+        <p><strong style="color:#fff">Cristal Uniformes</strong><br>Padronize sua equipe com excelência e conforto.</p>
+      </div>
+      <p class="footer-links">Instagram: @cristal_uniformes_ch<br>WhatsApp: wa.me/message/WZPQAARRKASZC1</p>
+    </div>
+  </footer>
+
+  <a class="floating btn" href="https://wa.me/message/WZPQAARRKASZC1" target="_blank" rel="noopener">Falar no WhatsApp</a>
+
+  <script>
+    // Gallery controls
+    const galleryTrack = document.getElementById('galleryTrack');
+    document.getElementById('galleryPrev').onclick = () => galleryTrack.scrollBy({left: -galleryTrack.clientWidth * .9, behavior:'smooth'});
+    document.getElementById('galleryNext').onclick = () => galleryTrack.scrollBy({left: galleryTrack.clientWidth * .9, behavior:'smooth'});
+
+    const titleInput={get value(){return document.getElementById('produto').value.includes('Caneca')?document.getElementById('mugTitle').value:document.getElementById('shirtTitle').value}};
+    // Budget form
+    let msg = '';
+    const form = document.getElementById('budgetForm');
+    const status = document.getElementById('status');
+    const copyBtn = document.getElementById('copyBtn');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const projeto = titleInput.value || 'sem título';
+      msg = `Olá, Cristal Uniformes! Gostaria de solicitar um orçamento.%0A%0ANome/Empresa: ${encodeURIComponent(document.getElementById('nome').value)}%0AProduto: ${encodeURIComponent(document.getElementById('produto').value)}%0AQuantidade: ${encodeURIComponent(document.getElementById('quantidade').value)}%0ACor principal: ${encodeURIComponent(document.getElementById('cor').value || 'a combinar')}%0ATamanhos/detalhes: ${encodeURIComponent(document.getElementById('tamanhos').value || 'a combinar')}%0AProjeto de referência: ${encodeURIComponent(projeto)}%0AObservações: ${encodeURIComponent(document.getElementById('obs').value || 'A combinar')}`;
+      const plain = decodeURIComponent(msg).replace('Olá, Cristal Uniformes! Gostaria de solicitar um orçamento.','Olá, Cristal Uniformes! Gostaria de solicitar um orçamento.');
+      copyBtn.hidden = false;
+      copyBtn.onclick = async () => {
+        try { await navigator.clipboard.writeText(plain); status.textContent = 'Mensagem copiada. Cole no WhatsApp.'; }
+        catch { window.prompt('Copie sua mensagem:', plain); }
+      };
+      status.textContent = 'O WhatsApp será aberto. Se a mensagem não preencher automaticamente, use o botão “Copiar mensagem”.';
+      window.open('https://wa.me/message/WZPQAARRKASZC1?text=' + msg, '_blank', 'noopener');
+    });
+  </script>
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const $=id=>document.getElementById(id);const arts={shirt:null,mug:null};
+const shirtCanvas=document.createElement('canvas');shirtCanvas.width=1024;shirtCanvas.height=1024;
+const mugCanvas=document.createElement('canvas');mugCanvas.width=2400;mugCanvas.height=1000;
+const shirtTex=new T.CanvasTexture(shirtCanvas);shirtTex.colorSpace=T.SRGBColorSpace;
+const mugTex=new T.CanvasTexture(mugCanvas);mugTex.colorSpace=T.SRGBColorSpace;
+function updateArt(k){const c=k==='shirt'?shirtCanvas:mugCanvas,ctx=c.getContext('2d'),tex=k==='shirt'?shirtTex:mugTex,im=arts[k];ctx.clearRect(0,0,c.width,c.height);const scale=+$(k+'Scale').value/100;const x=c.width*(.5+ +$(k+'X').value/100),y=c.height*(.5+ +$(k+'Y').value/100);if(im){let w,h;if(k==='mug'&&$('mugFit').value==='stretch'){w=c.width*scale;h=c.height*scale}else{const fit=k==='mug'&&$('mugFit').value==='cover'?Math.max:Math.min;const r=fit(c.width/im.width,c.height/im.height)*scale;w=im.width*r;h=im.height*r}ctx.drawImage(im,x-w/2,y-h/2,w,h)}tex.needsUpdate=true;}
+for(const k of ['shirt','mug']){for(const suffix of ['Scale','X','Y'])$(k+suffix).addEventListener('input',()=>updateArt(k));$(k+'Upload').onchange=()=>{const f=$(k+'Upload').files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{arts[k]=im;updateArt(k);$(k+'Status').textContent='Arte carregada: '+f.name;URL.revokeObjectURL(u)};im.onerror=()=>{$(k+'Status').textContent='Não foi possível abrir a imagem.';URL.revokeObjectURL(u)};im.src=u};$(k+'Clear').onclick=()=>{arts[k]=null;$(k+'Upload').value='';$(k+'Status').textContent='Arte removida.';updateArt(k)};$(k+'Quote').onclick=()=>{$('produto').value=k==='shirt'?'Camiseta personalizada':'Caneca personalizada';$('cor').value=$(k+'Color').selectedOptions[0].text;$('obs').value=$(k+'Title').value+(arts[k]?' | Arte preparada no mockup. Enviarei o arquivo pelo WhatsApp.':'');$('orcamento').scrollIntoView({behavior:'smooth'})};updateArt(k)}$('mugFit').onchange=()=>updateArt('mug');
+function makeViewer(kind){
+  const host=document.querySelector(`[data-scene="${kind}"]`);const scene=new T.Scene();
+  const camera=new T.PerspectiveCamera(35,1,.1,100);camera.position.set(0,.7,6.4);camera.lookAt(0,0,0);
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
+  host.replaceChildren(renderer.domElement);scene.add(new T.HemisphereLight(0xffffff,0x776e60,2.5));
+  for(const [x,y,z,i] of [[3,5,4,3],[-4,2,-3,2]]){const l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
+  const group=new T.Group();scene.add(group);
+  const mat=new T.MeshStandardMaterial({color:kind==='shirt'?$('shirtColor').value:$('mugColor').value,roughness:kind==='shirt'?.9:.23});
+  const printMap=kind==='shirt'?shirtTex:mugTex;
+  const print=new T.MeshStandardMaterial({map:printMap,transparent:true,depthWrite:false,roughness:.72,side:T.FrontSide});
+  let front,back;
+
+  if(kind==='shirt'){
+    const sh=new T.Shape();sh.moveTo(-.42,1.13);sh.quadraticCurveTo(0,.7,.42,1.13);sh.lineTo(.82,.96);sh.lineTo(1.37,.38);sh.lineTo(.9,.02);sh.lineTo(.68,.32);sh.lineTo(.66,-1.12);sh.quadraticCurveTo(0,-1.25,-.66,-1.12);sh.lineTo(-.68,.32);sh.lineTo(-.9,.02);sh.lineTo(-1.37,.38);sh.lineTo(-.82,.96);sh.closePath();
+    const geo=new T.ExtrudeGeometry(sh,{depth:.23,bevelEnabled:true,bevelThickness:.10,bevelSize:.075,bevelSegments:5,steps:1,curveSegments:24});geo.translate(0,0,-.115);group.add(new T.Mesh(geo,mat));
+    front=new T.Mesh(new T.PlaneGeometry(1.06,1.06),print);front.position.set(0,.23,.22);group.add(front);
+    back=front.clone();back.position.z=-.22;back.rotation.y=Math.PI;group.add(back);
+    const side=()=>{front.visible=$('artSide').value!=='back';back.visible=$('artSide').value!=='front'};$('artSide').onchange=side;side();$('shirtColor').onchange=()=>mat.color.set($('shirtColor').value)
+  }else{
+    const pts=[new T.Vector2(0,-.79),new T.Vector2(.57,-.79),new T.Vector2(.68,-.72),new T.Vector2(.71,.72),new T.Vector2(.71,.79),new T.Vector2(.64,.79),new T.Vector2(.63,.69),new T.Vector2(.60,-.60),new T.Vector2(0,-.60)];
+    const body=new T.Mesh(new T.LatheGeometry(pts,96),mat);group.add(body);
+    const handle=new T.Mesh(new T.TorusGeometry(.48,.105,20,64),mat);handle.scale.set(.86,1.14,1);handle.position.set(.74,0,0);group.add(handle);
+    // Faixa ampla para simular arte completa em quase toda a volta útil da caneca
+    const wrapStart=Math.PI/2+0.24;
+    const wrapLength=2*Math.PI-0.48;
+    const g=new T.CylinderGeometry(.717,.717,1.43,128,1,true,wrapStart,wrapLength);
+    const mesh=new T.Mesh(g,print);mesh.rotation.y=0;group.add(mesh);
+    $('mugColor').onchange=()=>mat.color.set($('mugColor').value)
+  }
+
+  let angle=kind==='shirt'?-.25:.3,tilt=0,auto=false,drag=null;
+  const resize=()=>{let w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+  new ResizeObserver(resize).observe(host);resize();
+  host.onpointerdown=e=>{drag=[e.clientX,e.clientY,angle,tilt];host.setPointerCapture(e.pointerId)};
+  host.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.max(-.6,Math.min(.6,drag[3]+(e.clientY-drag[1])*.008))}};
+  host.onpointerup=host.onpointercancel=()=>drag=null;
+  host.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(3.7,Math.min(10,camera.position.z+e.deltaY*.004))},{passive:false});
+  document.querySelectorAll(`[data-target="${kind}"][data-spin]`).forEach(b=>b.onclick=()=>angle+=Number(b.dataset.spin)*Math.PI/180);
+  const btn=document.querySelector(`[data-target="${kind}"][data-auto]`);btn.onclick=()=>{auto=!auto;btn.textContent=auto?'Parar':'Auto'};
+  renderer.setAnimationLoop(()=>{if(auto&&!drag)angle+=.009;group.rotation.set(tilt,angle,0);renderer.render(scene,camera)});
+}
+for(const kind of ['shirt','mug'])try{makeViewer(kind)}catch(e){document.querySelector(`[data-scene="${kind}"]`).innerHTML='<div class="loading">Visualização 3D indisponível neste navegador. Verifique a aceleração gráfica.</div>';}
+</script></body>
+</html>
