@@ -428,11 +428,22 @@ function makeViewer(kind){
   let front,back;
 
   if(kind==='shirt'){
-    const sh=new T.Shape();sh.moveTo(-.42,1.13);sh.quadraticCurveTo(0,.7,.42,1.13);sh.lineTo(.82,.96);sh.lineTo(1.37,.38);sh.lineTo(.9,.02);sh.lineTo(.68,.32);sh.lineTo(.66,-1.12);sh.quadraticCurveTo(0,-1.25,-.66,-1.12);sh.lineTo(-.68,.32);sh.lineTo(-.9,.02);sh.lineTo(-1.37,.38);sh.lineTo(-.82,.96);sh.closePath();
-    const geo=new T.ExtrudeGeometry(sh,{depth:.23,bevelEnabled:true,bevelThickness:.10,bevelSize:.075,bevelSegments:5,steps:1,curveSegments:24});geo.translate(0,0,-.115);group.add(new T.Mesh(geo,mat));
-    front=new T.Mesh(new T.PlaneGeometry(1.06,1.06),print);front.position.set(0,.23,.22);group.add(front);
-    back=front.clone();back.position.z=-.22;back.rotation.y=Math.PI;group.add(back);
-    const side=()=>{front.visible=$('artSide').value!=='back';back.visible=$('artSide').value!=='front'};$('artSide').onchange=side;side();$('shirtColor').onchange=()=>mat.color.set($('shirtColor').value)
+    // Rounded hollow torso and short sleeves, with a curved print surface.
+    const rings=[[-1.22,.65,.29],[-1.12,.66,.30],[-.75,.65,.31],[-.35,.67,.32],[.08,.72,.35],[.46,.79,.36],[.76,.79,.33],[.88,.75,.30],[.98,.62,.26],[1.13,.38,.23]];
+    function shell(rows,segments=96){const pos=[],uv=[],idx=[];for(let j=0;j<rows.length;j++){const [y,rx,rz]=rows[j];for(let i=0;i<=segments;i++){let t=i/segments*Math.PI*2;let fold=1+.012*Math.cos(t*9+y*3)+.009*Math.sin(t*15-y*5);pos.push(rx*Math.sin(t)*fold,y,rz*Math.cos(t)*fold);uv.push(i/segments,j/(rows.length-1));}}for(let j=0;j<rows.length-1;j++)for(let i=0;i<segments;i++){let a=j*(segments+1)+i,b=a+segments+1;idx.push(a,a+1,b,a+1,b+1,b);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;}
+    mat.side=T.DoubleSide;
+    group.add(new T.Mesh(shell(rings),mat));
+    // Sleeves follow a downward shoulder-to-cuff axis. The inner end is buried in the torso.
+    for(const sign of [-1,1]){
+      const sleeve=new T.Mesh(shell([[-.48,.235,.235],[-.455,.25,.25],[-.30,.265,.265],[-.08,.29,.30],[.10,.30,.30],[.23,.265,.27],[.36,.16,.18],[.46,.065,.08],[.50,.005,.005]],80),mat);
+      sleeve.position.set(sign*.78,.60,0);sleeve.rotation.z=sign*.88;group.add(sleeve);
+      const cuff=new T.Mesh(new T.TorusGeometry(.239,.012,10,80),mat);cuff.rotation.x=Math.PI/2;cuff.position.y=-.465;sleeve.add(cuff);
+    }
+    const collar=new T.Mesh(new T.TorusGeometry(.37,.021,12,96),mat);collar.rotation.x=Math.PI/2;collar.scale.y=.64;collar.position.y=1.13;group.add(collar);
+    // Keep artwork on a curved surface above the fabric, not on a flat plate.
+    function decal(reverse){const n=48,m=48,pos=[],uv=[],idx=[];for(let j=0;j<=m;j++){let y=-.49+j/m*1.21;let r=0;while(r<rings.length-2&&rings[r+1][0]<y)r++;let A=rings[r],B=rings[r+1],f=(y-A[0])/(B[0]-A[0]),rx=A[1]+f*(B[1]-A[1]),rz=A[2]+f*(B[2]-A[2]);for(let i=0;i<=n;i++){let x=(i/n-.5)*1.06;let z=rz*Math.sqrt(Math.max(0,1-(x/rx)**2))+.014;pos.push(reverse?-x:x,y,reverse?-z:z);uv.push(i/n,j/m);}}for(let j=0;j<m;j++)for(let i=0;i<n;i++){let a=j*(n+1)+i,b=a+n+1;idx.push(a,a+1,b,a+1,b+1,b);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return new T.Mesh(g,print);}
+    front=decal(false);back=decal(true);group.add(front,back);
+    const side=()=>{front.visible=$('artSide').value!=='back';back.visible=$('artSide').value!=='front'};$('artSide').onchange=side;side();$('shirtColor').onchange=()=>mat.color.set($('shirtColor').value);
   }else{
     const pts=[new T.Vector2(0,-.79),new T.Vector2(.57,-.79),new T.Vector2(.68,-.72),new T.Vector2(.71,.72),new T.Vector2(.71,.79),new T.Vector2(.64,.79),new T.Vector2(.63,.69),new T.Vector2(.60,-.60),new T.Vector2(0,-.60)];
     const body=new T.Mesh(new T.LatheGeometry(pts,96),mat);group.add(body);
@@ -445,7 +456,7 @@ function makeViewer(kind){
     $('mugColor').onchange=()=>mat.color.set($('mugColor').value)
   }
 
-  let angle=kind==='shirt'?-.25:.3,tilt=0,auto=false,drag=null;
+  let angle=kind==='shirt'?-.42:.3,tilt=0,auto=false,drag=null;
   const resize=()=>{let w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
   new ResizeObserver(resize).observe(host);resize();
   host.onpointerdown=e=>{drag=[e.clientX,e.clientY,angle,tilt];host.setPointerCapture(e.pointerId)};
